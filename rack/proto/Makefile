@@ -1,7 +1,7 @@
 # Zenith Rack - prototype Daisy Seed (etape 0)
 TARGET = zenith_rack_proto
 CPP_SOURCES = main.cpp
-OPT = -O2
+OPT = -Os
 CPP_STANDARD = -std=gnu++17
 
 LIBDAISY_DIR = ../libDaisy
