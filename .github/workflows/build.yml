@@ -2,6 +2,9 @@ name: Build Zenith
 
 on:
   push:
+    paths-ignore:
+      - 'rack/**'
+      - '.github/workflows/rack.yml'
   pull_request:
   workflow_dispatch:      # bouton "Run workflow" dans l'onglet Actions
 

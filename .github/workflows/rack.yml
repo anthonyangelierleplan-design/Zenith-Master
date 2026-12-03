@@ -1,0 +1,37 @@
+name: Build Rack (Daisy Seed)
+
+on:
+  push:
+    paths:
+      - 'rack/**'
+      - 'Source/Master.h'
+      - 'Source/Models.h'
+      - '.github/workflows/rack.yml'
+  workflow_dispatch:
+
+jobs:
+  daisy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilateur ARM
+        uses: carlosperate/arm-none-eabi-gcc-action@v1
+        with:
+          release: '10.3-2021.10'
+
+      - name: libDaisy
+        run: |
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/electro-smith/libDaisy rack/libDaisy
+          make -C rack/libDaisy -j4
+
+      - name: Firmware du prototype
+        run: |
+          make -C rack/proto -j4
+          arm-none-eabi-size rack/proto/build/zenith_rack_proto.elf
+
+      - name: Envoyer le .bin (a flasher avec flash.daisy.audio)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zenith-Rack-proto-firmware
+          path: rack/proto/build/zenith_rack_proto.bin
